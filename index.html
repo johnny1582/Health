@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Healthy Meals Africa</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Healthy Meals Africa</h1>
+
+    <p>
+        African Traditional Foods • Modern Healthy Meals • Diet Plans
+    </p>
+
+</header>
+
+<div class="container">
+
+    <h2>Choose Your Healthy Meal</h2>
+
+    {% for recipe in recipes %}
+
+    <div class="card">
+
+        <h3>{{ recipe.name }}</h3>
+
+        <h4>{{ recipe.category }}</h4>
+
+        <p>{{ recipe.description }}</p>
+
+    </div>
+
+    {% endfor %}
+
+    <h2>Healthy Diet Plans</h2>
+
+    {% for plan in diet_plans %}
+
+    <div class="diet-card">
+
+        <p>{{ plan }}</p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
